@@ -1,0 +1,176 @@
+@import url(./utils.css);
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  user-select: none;
+  outline: none;
+}
+
+::selection {
+  background-color: antiquewhite;
+  color: black;
+}
+
+:root {
+  --fc: hsl(0 0 60);
+  --bc: hsl(0 0 15);
+  font-size: 15px;
+  font-family: system-ui, "Segoe UI", "Open Sans", "Helvetica Neue", sans-serif;
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  color: var(--fc);
+  background-color: var(--bc);
+}
+
+label:hover {
+  color: hsl(0 0 80);
+}
+
+input[type="text"],
+input[type="password"] {
+  height: 30px;
+  padding-inline: 2px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 26px;
+  color: hsl(160 100 40);
+  background-color: hsl(0 0 20);
+  border: 1px solid hsl(0 0 40);
+  border-radius: 4px;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+  color: hsl(160 100 50);
+  background-color: hsl(0 0 25);
+  border-color: hsl(0 0 60);
+}
+
+/* button {
+  --color: hsl(0 0% 0%);
+  --bg-color: hsl(0 0% 94%);
+  --border-color: hsl(0 0% 0%);
+
+  height: 26px;
+  padding: 4px 1rem;
+  color: var(--color);
+  background-color: var(--bg-color);
+  border-radius: 0px;
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--border-color);
+}
+
+button:hover {
+  --bg-color: hsl(0 0% 88%);
+}
+
+button:active {
+  --bg-color: hsl(0 0% 96%);
+}
+
+button.primary {
+  --color: hsl(0, 0%, 95%);
+  --bg-color: hsl(138, 100%, 41%);
+  --border-color: hsl(200, 100%, 56%);
+}
+
+button.primary:hover {
+  --color: hsl(0, 0%, 100%);
+  --bg-color: hsl(200, 100%, 35%);
+  --border-color: hsl(200, 100%, 56%);
+}
+
+button.primary:active {
+  --color: hsl(0, 0%, 100%);
+  --bg-color: hsl(200, 100%, 50%);
+  --border-color: hsl(200, 100%, 56%);
+} */
+
+button {
+  height: 30px;
+  padding: 2px 1rem;
+  color: hsl(0 0% 85);
+  background-color: hsl(216 100 44);
+  border: 2px solid hsl(216 100 54);
+  border-radius: 4px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+button:hover,
+button:focus {
+  color: hsl(0 0 95);
+  background-color: hsl(216 100 54);
+  border: 2px solid hsl(216 100 70);
+}
+
+button:focus {
+  outline: 1px solid var(--fc);
+  outline-offset: 1px;
+}
+
+button:active {
+  color: hsl(0 0% 85);
+  background-color: hsl(216 100 44);
+  border: 2px solid hsl(216 100 54);
+}
+
+button.outline {
+  color: hsl(0 0 85);
+  background-color: hsl(0 0 25);
+  border: 2px solid hsl(0 0 35);
+}
+
+button.outline:hover,
+button.outline:focus {
+  color: hsl(0 0 95);
+  background-color: hsl(0 0 35);
+  border: 2px solid hsl(0 0 45);
+}
+
+button.outline:active {
+  color: hsl(0 0 85);
+  background-color: hsl(0 0 25);
+  border: 2px solid hsl(0 0 45);
+}
+
+button.danger {
+  color: hsl(0 0 85);
+  background-color: hsl(0 100 25);
+  border: 2px solid hsl(0 100 30);
+}
+
+button.danger:hover,
+button.danger:focus {
+  color: hsl(0 0 100);
+  background-color: hsl(0 100 35);
+  border: 2px solid hsl(0 100 40);
+}
+
+button.danger:active {
+  color: hsl(0 0 85);
+  background-color: hsl(0 100 25);
+  border: 2px solid hsl(0 100 30);
+}
+
+button:disabled {
+  opacity: 0.8;
+}
+
+input[type="checkbox"]:focus {
+  outline: 1px solid var(--fc);
+  outline-offset: 1px;
+}
+
+input[type="checkbox"]:disabled {
+  opacity: 0.8;
+}

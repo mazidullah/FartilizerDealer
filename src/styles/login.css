@@ -1,0 +1,13 @@
+@import url(./reset.css);
+@import url(./message.css);
+
+body {
+  display: flex;
+  flex-direction: column;
+  padding: 0 3rem;
+}
+
+h2 {
+  text-align: center;
+  margin-block: 1rem;
+}

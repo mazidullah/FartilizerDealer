@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Admin</title>
+    <link rel="stylesheet" href="./styles/createAdmin.css" />
+    <script type="module" src="./scripts/createAdmin.js"></script>
+  </head>
+  <body>
+    <h2>CREATE NEW ADMIN</h2>
+
+    <div class="input flex column">
+      <label for="username">Username</label>
+      <input type="text" id="username" />
+    </div>
+
+    <div class="input flex column">
+      <label for="password">Password</label>
+      <input type="password" id="password" />
+    </div>
+
+    <div class="input flex column">
+      <label for="repeatPassword">Repeat Password</label>
+      <input type="password" id="repeatPassword" />
+    </div>
+
+    <div class="input flex row gap-4 mt-4">
+      <input type="checkbox" id="togglePassword" />
+      <label for="togglePassword">See password</label>
+    </div>
+
+    <div class="flex row space-between mt-16">
+      <button id="clear" class="danger">Clear</button>
+      <div class="flex right gap-4">
+        <button id="setDatabase" class="outline">I have Database</button>
+        <button id="createAdmin" class="primary">Create</button>
+      </div>
+    </div>
+
+    <div id="message">
+      <div class="close">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          height="16px"
+          viewBox="0 -960 960 960"
+          width="16px"
+          fill="#d00000">
+          <path
+            d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z" />
+        </svg>
+      </div>
+      <div class="heading"></div>
+      <div class="body"></div>
+    </div>
+  </body>
+</html>
