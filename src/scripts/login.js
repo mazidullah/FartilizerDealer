@@ -19,11 +19,13 @@ clear.addEventListener("click", () => {
 
 login.addEventListener("click", () => {
   if (!username.value.trim().length) {
+    showMessage("error", "Invalid Username", "Enter a valid username")
     delayFocus(username)
     return
   }
 
   if (!password.value.trim().length) {
+    showMessage("error", "Invalid Password", "Enter a valid password")
     delayFocus(password)
     return
   }
@@ -31,14 +33,14 @@ login.addEventListener("click", () => {
   let user = getData("USERS", `WHERE Name='${username.value.trim()}'`)
 
   if (!user || user.Password !== password.value.trim()) {
-    showMessage("error", "Invalid Input", "Invalid username and password.")
+    showMessage("error", "Invalid Input", "Invalid username or password.")
     delayFocus(username)
     return
   }
 
   const { ipcRenderer } = require("electron/renderer")
 
-  if (user.Role === "admin") ipcRenderer.send("adminWindow")
+  if (user.Role === "admin") ipcRenderer.send("adminWindow", user)
   else ipcRenderer.send("mainWindow", user)
 
   window.close()

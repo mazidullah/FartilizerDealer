@@ -10,16 +10,39 @@
   outline: none;
 }
 
-::selection {
-  background-color: antiquewhite;
-  color: black;
-}
-
 :root {
   --fc: hsl(0 0 60);
   --bc: hsl(0 0 15);
+  --accent: hsl(160 100 40);
   font-size: 15px;
   font-family: system-ui, "Segoe UI", "Open Sans", "Helvetica Neue", sans-serif;
+}
+
+::selection {
+  background-color: hsl(0 0 85);
+  color: hsl(0 0 0);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: hsl(from var(--bc) h s calc(l + 5));
+}
+
+::-webkit-scrollbar-thumb {
+  /* background-color: hsl(from var(--fc) h s calc(l - 15)); */
+  background-image: linear-gradient(
+    to right,
+    rgba(255, 0, 0, 0) 80%,
+    hsl(from var(--fc) h s calc(l - 15)) 80%
+  );
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fc);
 }
 
 body {
@@ -31,7 +54,7 @@ body {
 }
 
 label:hover {
-  color: hsl(0 0 80);
+  color: hsl(from var(--fc) h s calc(l + 20));
 }
 
 input[type="text"],
@@ -41,7 +64,7 @@ input[type="password"] {
   font-size: 15px;
   font-weight: 600;
   line-height: 26px;
-  color: hsl(160 100 40);
+  color: var(--accent);
   background-color: hsl(0 0 20);
   border: 1px solid hsl(0 0 40);
   border-radius: 4px;
@@ -173,4 +196,25 @@ input[type="checkbox"]:focus {
 
 input[type="checkbox"]:disabled {
   opacity: 0.8;
+}
+
+svg {
+  fill: hsl(from var(--accent) h s calc(l - 10));
+}
+
+svg:hover {
+  fill: var(--accent);
+}
+
+.hide,
+.hidden,
+.none {
+  display: none;
+}
+
+.show,
+.shown,
+.display,
+.block {
+  display: block;
 }

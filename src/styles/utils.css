@@ -333,10 +333,3 @@
 .space-between {
   justify-content: space-between;
 }
-
-.input:hover label {
-  color: hsl(0 0 70);
-}
-.input:has(input:focus) label {
-  color: hsl(0 0 80);
-}

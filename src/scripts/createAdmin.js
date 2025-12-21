@@ -1,4 +1,4 @@
-import { enterKeyToNextInput, focusToSelect } from "./utils.js"
+import { enterKeyToNextInput, focusToSelect, delayFocus } from "./utils.js"
 import { createDatabase, insertInto } from "./database_utils.js"
 import { showMessage } from "./message.js"
 
@@ -45,7 +45,7 @@ createAdmin.addEventListener("click", () => {
     createAdmin.disabled = false
     setDatabase.disabled = false
     clear.disabled = false
-
+    delayFocus(username)
     return
   }
   if (!password.value.length) {
@@ -53,6 +53,7 @@ createAdmin.addEventListener("click", () => {
     createAdmin.disabled = false
     setDatabase.disabled = false
     clear.disabled = false
+    delayFocus(password)
     return
   }
   if (password.value !== repeatPassword.value) {
@@ -60,11 +61,13 @@ createAdmin.addEventListener("click", () => {
     createAdmin.disabled = false
     setDatabase.disabled = false
     clear.disabled = false
+    delayFocus(password)
     return
   }
 
   if (createDatabase()) {
     showMessage("error", "Error", "Could not create database.")
+    delayFocus(setDatabase)
     return
   }
 

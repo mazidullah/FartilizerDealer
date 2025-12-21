@@ -8,17 +8,17 @@ const createAdminWindow = () => {
   const window = new BrowserWindow({
     width: 400,
     height: 550,
-    icon: path.resolve(import.meta.dirname, "/src/assets/farmer.png"),
+    icon: path.resolve(import.meta.dirname, "src/assets/farmer.png"),
     webPreferences: {
       sandbox: false,
       contextIsolation: false,
       nodeIntegration: true,
-      //devTools: false
+      devTools: false,
     },
   })
 
   window.loadFile(path.join(import.meta.dirname, "src/createAdmin.html"))
-  // window.setMenu(null)
+  window.setMenu(null)
   window.resizable = false
 
   return window
@@ -28,26 +28,27 @@ const loginWindow = () => {
   const window = new BrowserWindow({
     width: 400,
     height: 500,
-    icon: path.resolve(import.meta.dirname, "/src/assets/farmer.png"),
+    icon: path.resolve(import.meta.dirname, "src/assets/farmer.png"),
     webPreferences: {
       sandbox: false,
       contextIsolation: false,
       nodeIntegration: true,
-      //devTools: false
+      devTools: false,
     },
   })
 
   window.loadFile(path.join(import.meta.dirname, "src/login.html"))
-  // window.setMenu(null)
-  //window.resizable(false)
-  window.webContents.openDevTools() // Disable this
-
+  window.setMenu(null)
+  window.resizable = false
   return window
 }
 
-const adminWindow = () => {
+const adminWindow = user => {
+  console.log(path.resolve(import.meta.dirname, "src/assets/farmer.png"))
+
   const window = new BrowserWindow({
-    icon: path.resolve(import.meta.dirname, "/src/assets/farmer.png"),
+    title: `Fartilizer (Login as ${user.Name} [Admin])`,
+    icon: path.resolve(import.meta.dirname, "src/assets/farmer.png"),
     webPreferences: {
       sandbox: false,
       contextIsolation: false,
@@ -65,7 +66,7 @@ const adminWindow = () => {
 const mainWindow = user => {
   const window = new BrowserWindow({
     title: `Fartilizer (Login as ${user.Name})`,
-    icon: path.resolve(import.meta.dirname, "/src/assets/farmer.png"),
+    icon: path.resolve(import.meta.dirname, "src/assets/farmer.png"),
     webPreferences: {
       sandbox: false,
       contextIsolation: false,
@@ -100,12 +101,12 @@ app.whenReady().then(() => {
     window = loginWindow()
   })
 
-  ipcMain.on("adminWindow", () => {
-    window = adminWindow()
+  ipcMain.on("adminWindow", (_, args) => {
+    window = adminWindow(args)
   })
 
-  ipcMain.on("mainWindow", (e, args) => {
-    window = mainWindow(args[0])
+  ipcMain.on("mainWindow", (_, args) => {
+    window = mainWindow(args)
   })
 
   ipcMain.handle("setDatabase", async e => {
